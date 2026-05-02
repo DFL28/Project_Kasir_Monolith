@@ -1,0 +1,42 @@
+@startuml
+title Activity Diagram - Login dan Akses Role
+
+start
+:User membuka aplikasi;
+:Input username dan password;
+:Sistem validasi akun ke database;
+
+if (Akun valid?) then (Tidak)
+  :Tampilkan pesan gagal login;
+  :Input ulang username dan password;
+  stop
+else (Ya)
+  if (Role user?) then (Owner)
+    :Tampilkan menu Owner;
+    note right
+      Dashboard, POS, Inventori,
+      Riwayat, Prediction,
+      Karyawan, Pengaturan
+    end note
+  elseif (Admin)
+    :Tampilkan menu Admin;
+    note right
+      Dashboard, POS, Inventori,
+      Riwayat, Pengaturan
+    end note
+  else (Karyawan)
+    :Tampilkan menu Karyawan;
+    note right
+      POS, Inventori, Riwayat
+    end note
+  endif
+endif
+
+:User menggunakan fitur sesuai hak akses;
+if (Logout?) then (Ya)
+  :Kembali ke halaman login;
+else (Tidak)
+  :Tetap menggunakan aplikasi;
+endif
+stop
+@enduml

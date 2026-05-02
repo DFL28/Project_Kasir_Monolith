@@ -1,0 +1,25 @@
+@startuml
+title Activity Diagram - Laporan, Pengeluaran, dan Backup
+
+start
+:Owner/Admin membuka Dashboard atau Laporan Keuangan;
+:Pilih rentang tanggal dan cabang;
+:Sistem mengambil data shift, pengeluaran, dan transaksi;
+:Sistem menghitung omzet, pengeluaran, laba bersih, rata-rata transaksi;
+:Tampilkan grafik dan ringkasan laporan;
+
+if (Aksi lanjutan?) then (Kelola Pengeluaran)
+  :Tambah / edit / hapus pengeluaran;
+  :Sistem menyimpan perubahan;
+  :Sistem memuat ulang laporan;
+elseif (Backup)
+  :Backup data;
+elseif (Restore)
+  :Restore data dari file backup;
+  :Sistem menyimpan perubahan;
+  :Sistem memuat ulang laporan;
+else (Selesai)
+endif
+
+stop
+@enduml

@@ -34,6 +34,7 @@ CREATE TABLE products (
     stock INT NOT NULL,
     imageUrl TEXT,
     barcode VARCHAR(100),
+    size VARCHAR(50),
     branchId VARCHAR(50),
     FOREIGN KEY (branchId) REFERENCES branches(id)
 );

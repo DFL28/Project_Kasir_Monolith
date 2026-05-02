@@ -1,0 +1,26 @@
+@startuml
+title Activity Diagram - Shift Kasir dan Kas Opname
+
+start
+:Admin/Owner membuka Kelola Shift;
+
+if (Ada shift aktif?) then (Tidak)
+  :Input kas awal;
+  :Sistem membuat shift status open;
+else (Ya)
+endif
+
+:Kasir menjalankan transaksi / pengeluaran;
+:Admin/Owner klik Tutup Shift;
+:Input kas akhir dan catatan;
+:Sistem menghitung expected cash;
+note right
+  expected cash =
+  kas awal + penjualan - pengeluaran
+end note
+:Sistem menyimpan shift status closed;
+:Buka halaman Kas Opname;
+:Bandingkan kas sistem dan kas aktual;
+:Simpan catatan hasil opname;
+stop
+@enduml

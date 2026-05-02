@@ -1,0 +1,105 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Owner
+actor Admin
+actor Karyawan
+actor Printer
+database "Database MySQL / TiDB" as DB
+
+rectangle "Aplikasi Kasir Management" {
+  usecase "Login" as UC_Login
+  usecase "Logout" as UC_Logout
+  usecase "Kelola Profil Saya" as UC_Profile
+
+  usecase "POS / Penjualan" as UC_POS
+  usecase "Scan Barcode / Pilih Produk" as UC_Scan
+  usecase "Kelola Keranjang" as UC_Cart
+  usecase "Input Diskon" as UC_Discount
+  usecase "Checkout Pembayaran" as UC_Checkout
+  usecase "Cetak Struk" as UC_Receipt
+  usecase "Update Stok Produk" as UC_Stock
+  usecase "Lihat Riwayat Transaksi" as UC_History
+
+  usecase "Lihat Inventori" as UC_InventoryView
+  usecase "Tambah / Edit / Hapus Produk" as UC_InventoryManage
+  usecase "Filter Produk per Cabang" as UC_BranchFilter
+
+  usecase "Lihat Dashboard" as UC_Dashboard
+  usecase "Lihat Prediksi Penjualan" as UC_Prediction
+  usecase "Kelola Karyawan / User" as UC_Users
+  usecase "Pengaturan Toko" as UC_Settings
+  usecase "Atur PPN" as UC_Tax
+  usecase "Kelola Cabang" as UC_Branch
+
+  usecase "Laporan Keuangan" as UC_Finance
+  usecase "Kelola Pengeluaran" as UC_Expense
+  usecase "Kelola Shift Kasir" as UC_Shift
+  usecase "Mulai Shift" as UC_StartShift
+  usecase "Tutup Shift" as UC_EndShift
+  usecase "Kas Opname" as UC_Opname
+  usecase "Backup & Restore Data" as UC_Backup
+}
+
+Owner --> UC_Login
+Admin --> UC_Login
+Karyawan --> UC_Login
+
+Owner --> UC_Dashboard
+Owner --> UC_POS
+Owner --> UC_InventoryView
+Owner --> UC_InventoryManage
+Owner --> UC_BranchFilter
+Owner --> UC_History
+Owner --> UC_Prediction
+Owner --> UC_Users
+Owner --> UC_Settings
+Owner --> UC_Finance
+Owner --> UC_Expense
+Owner --> UC_Shift
+Owner --> UC_Backup
+Owner --> UC_Profile
+Owner --> UC_Logout
+
+Admin --> UC_Dashboard
+Admin --> UC_POS
+Admin --> UC_InventoryView
+Admin --> UC_InventoryManage
+Admin --> UC_History
+Admin --> UC_Settings
+Admin --> UC_Finance
+Admin --> UC_Expense
+Admin --> UC_Shift
+Admin --> UC_Profile
+Admin --> UC_Logout
+
+Karyawan --> UC_POS
+Karyawan --> UC_InventoryView
+Karyawan --> UC_History
+Karyawan --> UC_Profile
+Karyawan --> UC_Logout
+
+UC_POS ..> UC_Scan : <<include>>
+UC_POS ..> UC_Cart : <<include>>
+UC_POS ..> UC_Discount : <<include>>
+UC_POS ..> UC_Checkout : <<include>>
+UC_Checkout ..> UC_Stock : <<include>>
+UC_Checkout ..> UC_Receipt : <<extend>>
+UC_Receipt --> Printer
+
+UC_Settings ..> UC_Tax : <<include>>
+UC_Settings ..> UC_Branch : <<include>>
+UC_Shift ..> UC_StartShift : <<include>>
+UC_Shift ..> UC_EndShift : <<include>>
+UC_EndShift ..> UC_Opname : <<include>>
+
+UC_Login --> DB
+UC_POS --> DB
+UC_InventoryManage --> DB
+UC_Users --> DB
+UC_Expense --> DB
+UC_Shift --> DB
+UC_Finance --> DB
+UC_Backup --> DB
+@enduml

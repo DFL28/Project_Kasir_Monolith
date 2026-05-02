@@ -1,0 +1,40 @@
+@startuml
+title Activity Diagram - Manajemen Inventori
+
+start
+:User membuka halaman Inventori;
+:Sistem mengambil data produk dan cabang;
+
+if (Role user?) then (Karyawan)
+  :Karyawan hanya melihat produk cabangnya;
+  :Lihat daftar produk;
+  stop
+else (Owner/Admin)
+  :Owner/Admin melihat data sesuai akses;
+endif
+
+if (Aksi user?) then (Tambah)
+  :Tambah produk;
+  :Isi data produk;
+  note right
+    Nama, harga, stok,
+    barcode, ukuran, foto, cabang
+  end note
+  :Sistem menyimpan perubahan ke database;
+elseif (Edit)
+  :Edit produk;
+  :Isi perubahan data produk;
+  :Sistem menyimpan perubahan ke database;
+elseif (Hapus)
+  :Hapus produk;
+  :Sistem menyimpan perubahan ke database;
+elseif (Filter Cabang)
+  :Owner filter produk per cabang;
+else (Lihat)
+  :Lihat daftar produk;
+endif
+
+:Sistem refresh daftar produk;
+:Lihat daftar produk;
+stop
+@enduml

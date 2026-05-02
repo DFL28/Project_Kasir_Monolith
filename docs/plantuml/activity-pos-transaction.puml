@@ -1,0 +1,41 @@
+@startuml
+title Activity Diagram - Transaksi POS
+
+start
+:Kasir membuka halaman POS;
+:Sistem menampilkan produk sesuai cabang / akses owner;
+:Kasir scan barcode atau memilih produk;
+
+if (Produk ditemukan?) then (Tidak)
+  :Tampilkan pesan produk tidak ditemukan;
+  stop
+else (Ya)
+  :Produk masuk ke keranjang;
+endif
+
+:Kasir menambah / mengurangi jumlah item;
+if (Ada diskon?) then (Ya)
+  :Input nominal diskon;
+endif
+
+:Sistem menghitung subtotal, diskon, PPN, dan total;
+:Kasir klik Checkout;
+:Input uang tunai pelanggan;
+
+if (Uang cukup?) then (Tidak)
+  :Tampilkan uang kurang;
+  stop
+else (Ya)
+  :Sistem membuat transaksi penjualan;
+  :Sistem mengurangi stok produk;
+  :Sistem mengosongkan keranjang;
+  :Tampilkan transaksi berhasil dan kembalian;
+endif
+
+if (Cetak struk?) then (Ya)
+  :Sistem membuat PDF struk;
+  :Kirim struk ke printer;
+endif
+
+stop
+@enduml

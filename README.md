@@ -23,8 +23,8 @@ Sebelum menjalankan aplikasi ini, pastikan Anda telah menginstal:
 ### 1. Persiapan Database MySQL
 Aplikasi ini membutuhkan database MySQL untuk menyimpan data.
 1. Jalankan server MySQL (misalnya melalui XAMPP Control Panel, start module **MySQL**).
-2. Buat database baru. Anda bisa menamainya `kasir_db` (atau sesuai konfigurasi di aplikasi Anda).
-3. Buat tabel-tabel yang diperlukan (seperti `users`, `products`, `branches`, `transactions`, dsb.) melalui phpMyAdmin atau klien database lainnya.
+2. Import file `mysql_setup.sql` melalui phpMyAdmin. File ini otomatis membuat database `kasir_management` beserta tabel awal.
+3. Panduan lengkap XAMPP/Laragon ada di `docs/setup-database-lokal.md`.
 
 ### 2. Kloning atau Buka Proyek
 Buka terminal dan arahkan ke direktori proyek ini, lalu buka proyek menggunakan kode editor pilihan Anda.
@@ -32,12 +32,16 @@ Buka terminal dan arahkan ke direktori proyek ini, lalu buka proyek menggunakan 
 ### 3. Konfigurasi Koneksi Database
 Pastikan aplikasi terhubung dengan database lokal atau server Anda.
 1. Buka file konfigurasi database di dalam kode sumber (biasanya ada di `lib/services/database_service.dart`).
-2. Sesuaikan kredensial koneksi:
+2. Default koneksi sudah cocok untuk XAMPP/Laragon:
    - `host`: `127.0.0.1` (atau IP server Anda)
    - `port`: `3306`
    - `user`: `root` (atau username database Anda)
-   - `password`: ` ` (kosong jika default XAMPP, atau isi sesuai password Anda)
-   - `database`: `kasir_db` (nama database yang Anda buat di Langkah 1)
+   - `password`: kosong jika default XAMPP/Laragon
+   - `database`: `kasir_management`
+3. Jika port/password berbeda, gunakan `--dart-define`, contoh:
+```bash
+flutter run --dart-define=DB_PORT=3304 --dart-define=DB_PASSWORD=password_anda
+```
 
 ### 4. Instalasi Dependensi
 Buka terminal di dalam direktori proyek ini (`h:\PEROJECT KASIR MANAGMENT\kasir_aplikasi`) lalu jalankan perintah berikut untuk mengunduh semua pustaka (packages) yang dibutuhkan:
