@@ -7,8 +7,14 @@ class DatabaseConfig {
     defaultValue: '127.0.0.1',
   );
   static const port = int.fromEnvironment('DB_PORT', defaultValue: 3306);
-  static const user = String.fromEnvironment('DB_USER', defaultValue: 'root');
-  static const password = String.fromEnvironment('DB_PASSWORD');
+  static const user = String.fromEnvironment(
+    'DB_USER',
+    defaultValue: 'kasir_app',
+  );
+  static const password = String.fromEnvironment(
+    'DB_PASSWORD',
+    defaultValue: 'kasir123',
+  );
   static const database = String.fromEnvironment(
     'DB_NAME',
     defaultValue: 'kasir_management',
@@ -32,9 +38,17 @@ class DatabaseService {
   }
 
   Future<MySQLConnection> _initConnection() async {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'Flutter Web tidak bisa konek langsung ke MySQL. '
+        'Jalankan aplikasi sebagai Windows/Desktop, atau buat backend API.',
+      );
+    }
+
     debugPrint(
       'Mencoba menyambungkan ke Database MySQL '
-      '${DatabaseConfig.host}:${DatabaseConfig.port}/${DatabaseConfig.database}...',
+      '${DatabaseConfig.host}:${DatabaseConfig.port}/${DatabaseConfig.database} '
+      'sebagai user ${DatabaseConfig.user}...',
     );
 
     final conn = await MySQLConnection.createConnection(

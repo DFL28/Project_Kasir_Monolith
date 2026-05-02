@@ -2,6 +2,15 @@
 CREATE DATABASE IF NOT EXISTS kasir_management;
 USE kasir_management;
 
+-- User khusus aplikasi untuk koneksi lokal XAMPP/Laragon
+CREATE USER IF NOT EXISTS 'kasir_app'@'localhost' IDENTIFIED WITH mysql_native_password BY 'kasir123';
+CREATE USER IF NOT EXISTS 'kasir_app'@'127.0.0.1' IDENTIFIED WITH mysql_native_password BY 'kasir123';
+ALTER USER 'kasir_app'@'localhost' IDENTIFIED WITH mysql_native_password BY 'kasir123';
+ALTER USER 'kasir_app'@'127.0.0.1' IDENTIFIED WITH mysql_native_password BY 'kasir123';
+GRANT ALL PRIVILEGES ON kasir_management.* TO 'kasir_app'@'localhost';
+GRANT ALL PRIVILEGES ON kasir_management.* TO 'kasir_app'@'127.0.0.1';
+FLUSH PRIVILEGES;
+
 -- 1. Cabang/Branch
 CREATE TABLE branches (
     id VARCHAR(50) PRIMARY KEY,

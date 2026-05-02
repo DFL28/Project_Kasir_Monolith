@@ -93,7 +93,10 @@ class AuthProvider with ChangeNotifier {
       return 'Username atau password salah!';
     } catch (e) {
       debugPrint('Error Login: $e');
-      return 'Gagal terhubung ke database!';
+      if (e is UnsupportedError) {
+        return e.message;
+      }
+      return 'Gagal terhubung ke database: $e';
     }
   }
 

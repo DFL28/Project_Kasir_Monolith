@@ -58,8 +58,8 @@ Default aplikasi sudah diset untuk database lokal:
 ```text
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=
+DB_USER=kasir_app
+DB_PASSWORD=kasir123
 DB_NAME=kasir_management
 DB_SECURE=false
 ```
@@ -67,19 +67,21 @@ DB_SECURE=false
 Jadi untuk XAMPP/Laragon default, cukup jalankan:
 
 ```bash
-flutter run
+flutter run -d windows
 ```
+
+Jangan jalankan dengan target Chrome/Web untuk koneksi MySQL langsung. Browser tidak bisa membuka koneksi TCP langsung ke MySQL, jadi `flutter run -d chrome` akan gagal login. Jika ingin versi Web, aplikasi perlu backend API, misalnya PHP/Laravel/Node.js, lalu Flutter Web memanggil API tersebut.
 
 Jika port MySQL Anda berbeda, misalnya `3304`, jalankan:
 
 ```bash
-flutter run --dart-define=DB_PORT=3304
+flutter run -d windows --dart-define=DB_PORT=3304
 ```
 
-Jika MySQL memakai password:
+Jika ingin memakai user/password MySQL lain:
 
 ```bash
-flutter run --dart-define=DB_PASSWORD=password_anda
+flutter run -d windows --dart-define=DB_USER=root --dart-define=DB_PASSWORD=password_anda
 ```
 
 Jika menjalankan aplikasi di Android Emulator dan database berada di laptop/PC yang sama, gunakan host emulator:

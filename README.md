@@ -35,8 +35,8 @@ Pastikan aplikasi terhubung dengan database lokal atau server Anda.
 2. Default koneksi sudah cocok untuk XAMPP/Laragon:
    - `host`: `127.0.0.1` (atau IP server Anda)
    - `port`: `3306`
-   - `user`: `root` (atau username database Anda)
-   - `password`: kosong jika default XAMPP/Laragon
+   - `user`: `kasir_app`
+   - `password`: `kasir123`
    - `database`: `kasir_management`
 3. Jika port/password berbeda, gunakan `--dart-define`, contoh:
 ```bash
@@ -51,12 +51,14 @@ flutter pub get
 
 ### 5. Jalankan Aplikasi
 Setelah dependensi selesai diunduh dan database berjalan, Anda dapat mulai menjalankan aplikasi:
-1. Pastikan emulator Android/iOS berjalan, atau perangkat fisik Anda terhubung, atau Anda bisa menjalankannya di Windows/Web.
+1. Untuk koneksi MySQL lokal langsung, jalankan di **Windows/Desktop**, bukan Chrome/Web.
 2. Jalankan perintah ini di terminal:
 ```bash
-flutter run
+flutter run -d windows
 ```
-3. Jika menggunakan VS Code, Anda juga bisa menekan tombol `F5` untuk menjalankan dalam mode *Debug*.
+3. Jika menggunakan VS Code, pilih device **Windows** lalu tekan `F5`.
+
+Catatan: target Chrome/Web tidak bisa konek langsung ke MySQL. Jika ingin aplikasi berjalan di Web, perlu backend API sebagai perantara.
 
 ## Dependensi Penting
 Proyek ini menggunakan beberapa package utama:
